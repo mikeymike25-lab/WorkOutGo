@@ -1,7 +1,7 @@
 <?php
 session_start();
-require_once 'config.php';
-require_once 'schedule_helper.php';
+require_once 'includes/config.php';
+require_once 'includes/schedule_helper.php';
 
 // ✅ FIX: Check if logged in by user_id
 $is_logged_in = isset($_SESSION['user_id']);
@@ -256,8 +256,8 @@ try {
   <title>Book a Trainer - WorkOutGo</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.2.1/dist/css/bootstrap.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="Style/Style.css" />
-  <link rel="stylesheet" href="Style/book-trainer.css" />
+  <link rel="stylesheet" href="Assets/css/Style.css" />
+  <link rel="stylesheet" href="Assets/css/book-trainer.css" />
 </head>
 
 <body>
@@ -502,7 +502,7 @@ try {
   <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.2.1/dist/js/bootstrap.min.js"></script>
 
-  <script src="JavaScript/Scripts.js"></script>
+  <script src="Assets/js/Scripts.js"></script>
   <script>
     document.getElementById('currentYear').textContent = new Date().getFullYear();
 

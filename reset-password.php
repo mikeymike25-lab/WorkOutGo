@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once 'config.php';
+require_once 'includes/config.php';
 
 $token = $_GET['token'] ?? '';
 $error = null;
@@ -319,7 +319,7 @@ if (empty($token)) {
             submitBtn.prop('disabled', true).text('Resetting...');
 
             $.ajax({
-                url: 'process-reset.php',
+                url: 'actions/process-reset.php',
                 type: 'POST',
                 data: $(this).serialize(),
                 dataType: 'json',

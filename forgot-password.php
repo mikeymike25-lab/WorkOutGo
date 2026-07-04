@@ -214,7 +214,7 @@ session_start();
             submitBtn.prop('disabled', true).text('Sending...');
 
             $.ajax({
-                url: 'request-reset.php',
+                url: 'actions/request-reset.php',
                 type: 'POST',
                 data: {
                     email: email

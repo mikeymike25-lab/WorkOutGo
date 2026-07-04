@@ -1,6 +1,6 @@
 <?php
-require_once '../admin_check.php';
-require_once '../config.php';
+require_once '../includes/admin_check.php';
+require_once '../includes/config.php';
 checkAdmin();
 
 // Get new inquiries count for badge
@@ -38,7 +38,7 @@ $cancelled_bookings = count(array_filter($bookings, fn($b) => $b['status'] === '
     <title>Manage Bookings - WorkOutGo Admin</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.2.1/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="../Style/Style.css">
+    <link rel="stylesheet" href="../Assets/css/Style.css">
     <link rel="stylesheet" href="admin-shared.css">
     <style>
         /* Statistics Cards */

@@ -7,7 +7,7 @@ if (!isset($_SESSION['user_id'])) {
   exit;
 }
 
-require_once 'config.php';
+require_once 'includes/config.php';
 
 // Get user information from session
 $userName = htmlspecialchars($_SESSION['user_name']);
@@ -152,8 +152,8 @@ try {
   <link
     rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="Style/Style.css" />
-  <link rel="stylesheet" href="Style/dashboard.css" />
+  <link rel="stylesheet" href="Assets/css/Style.css" />
+  <link rel="stylesheet" href="Assets/css/dashboard.css" />
 </head>
 
 <body>
@@ -601,8 +601,8 @@ try {
     crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.2.1/dist/js/bootstrap.min.js"
     crossorigin="anonymous"></script>
-  <script src="JavaScript/Scripts.js"></script>
-  <script src="JavaScript/dashboard.js"></script>
+  <script src="Assets/js/Scripts.js"></script>
+  <script src="Assets/js/dashboard.js"></script>
 
 </body>
 

@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once 'config.php'; // Include your database connection
+require_once 'includes/config.php'; // Include your database connection
 
 $message = "";
 
@@ -50,8 +50,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WorkOutGo - Login</title>
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css" />
-  <link rel="stylesheet" href="Style/LoginPage.css" />
-  <link rel="stylesheet" href="Style/Style.css" />
+  <link rel="stylesheet" href="Assets/css/LoginPage.css" />
+  <link rel="stylesheet" href="Assets/css/Style.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 </head>
 
@@ -118,7 +118,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       </form>
 
       <div class="signup-section">
-        <p>Don't have an account? <a href="signup.php" id="signupLink">Sign up</a></p>
+        <p>Don't have an account? <a href="SignUpPage.php" id="signupLink">Sign up</a></p>
       </div>
     </div>
   </div>
@@ -174,7 +174,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js"></script>
   <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js"></script>
-  <script src="JavaScript/Scripts.js"></script>
+  <script src="Assets/js/Scripts.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       const urlParams = new URLSearchParams(window.location.search);

@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once 'config.php';
+require_once 'includes/config.php';
 
 $user_id = $_SESSION['user_id'] ?? null;
 

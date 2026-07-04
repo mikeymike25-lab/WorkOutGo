@@ -14,11 +14,11 @@ $mappings = [
     '/' => 'index.html',
     '/index.php' => 'index.html',
     '/index.html' => 'index.html',
-    '/login.php' => 'login.php',
+    '/login.php' => 'actions/login.php',
     '/LoginPage.php' => 'LoginPage.php',
     '/LoginPage.html' => 'LoginPage.php',
     '/LoginPage.Html' => 'LoginPage.php',
-    '/signup.php' => 'signup.php',
+    '/signup.php' => 'actions/signup.php',
     '/SignUpPage.php' => 'SignUpPage.php',
     '/SignUpPage.html' => 'SignUpPage.php',
     '/SignUpPage.Html' => 'SignUpPage.php',
@@ -32,8 +32,8 @@ $mappings = [
     '/Membership.php' => 'Membership.php',
     '/Account.php' => 'Account.php',
     '/account.php' => 'Account.php',
-    '/logout.php' => 'logout.php',
-    '/process_membership.php' => 'process_membership.php'
+    '/logout.php' => 'actions/logout.php',
+    '/process_membership.php' => 'actions/process_membership.php'
 ];
 
 if (isset($mappings[$path])) {

@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once 'config.php';
+require_once 'includes/config.php';
 
 // Check if user is logged in
 $is_logged_in = isset($_SESSION['logged_in']) && $_SESSION['logged_in'];
@@ -47,8 +47,8 @@ if ($is_logged_in) {
     <title>Membership - WorkOutGo</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.2.1/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="Style/Style.css">
-    <link rel="stylesheet" href="Style/Membership.css">
+    <link rel="stylesheet" href="Assets/css/Style.css">
+    <link rel="stylesheet" href="Assets/css/Membership.css">
     <style>
         /* Notification Banner Styles */
         .membership-notification {
@@ -432,7 +432,7 @@ if ($is_logged_in) {
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.2.1/dist/js/bootstrap.min.js"></script>
-    <script src="JavaScript/Scripts.js"></script>
+    <script src="Assets/js/Scripts.js"></script>
     <script>
         document.getElementById('currentYear').textContent = new Date().getFullYear();
 

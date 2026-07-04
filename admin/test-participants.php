@@ -1,7 +1,7 @@
 <?php
 session_start();
-require_once '../admin_check.php';
-require_once '../config.php';
+require_once '../includes/admin_check.php';
+require_once '../includes/config.php';
 
 echo "✅ Admin check passed<br>";
 echo "✅ Config loaded<br>";

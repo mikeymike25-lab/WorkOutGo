@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once 'config.php';
+require_once 'includes/config.php';
 
 // ✅ FIX: Check if logged in by user_id
 $is_logged_in = isset($_SESSION['user_id']);
@@ -117,8 +117,8 @@ try {
   <link
     rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="Style/Style.css" />
-  <link rel="stylesheet" href="Style/classes.css" />
+  <link rel="stylesheet" href="Assets/css/Style.css" />
+  <link rel="stylesheet" href="Assets/css/classes.css" />
   <style>
     /* ✅ CLASS CARD ENHANCEMENTS */
     .class-card {
@@ -491,8 +491,8 @@ try {
   <script
     src="https://cdn.jsdelivr.net/npm/bootstrap@4.2.1/dist/js/bootstrap.min.js"
     crossorigin="anonymous"></script>
-  <script src="JavaScript/Scripts.js"></script>
-  <script src="JavaScript/classes.js"></script>
+  <script src="Assets/js/Scripts.js"></script>
+  <script src="Assets/js/classes.js"></script>
 
   <script>
     document.getElementById('currentYear').textContent = new Date().getFullYear();

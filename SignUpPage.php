@@ -1,6 +1,6 @@
 <?php
 // Include database connection
-include 'db_connection.php';
+include 'includes/db_connection.php';
 
 // Handle form submission
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -48,8 +48,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   <link
     rel="stylesheet"
     href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css" />
-  <link rel="stylesheet" href="Style/Style.css" />
-  <link rel="stylesheet" href="Style/SignUpPage.css" />
+  <link rel="stylesheet" href="Assets/css/Style.css" />
+  <link rel="stylesheet" href="Assets/css/SignUpPage.css" />
   <link
     rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
@@ -191,7 +191,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js"></script>
   <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js"></script>
-  <script src="JavaScript/Scripts.js"></script>
+  <script src="Assets/js/Scripts.js"></script>
 </body>
 
 </html>
