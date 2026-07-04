@@ -4,7 +4,7 @@
 
 A complete gym and fitness management web application designed to help users track their workout goals, book trainers, and manage gym memberships effortlessly.
 
-[🔗 Live Demo Link](#) | [📁 Related Repository](#)
+[🔗 Live Demo Link](#) | [📁 Related Repository](https://github.com/mikeymike25-lab/WorkOutGo)
 
 ---
 
@@ -47,8 +47,8 @@ Follow these steps to get a local copy of the project up and running.
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/your-username/your-repo-name.git
-   cd your-repo-name
+   git clone https://github.com/mikeymike25-lab/WorkOutGo.git
+   cd WorkOutGo
    ```
 
 2. **Database Setup**
@@ -59,4 +59,4 @@ Follow these steps to get a local copy of the project up and running.
 3. **Run the Application**
    * Ensure your local web server (Apache) and MySQL database are running.
    * Place the project inside your server root directory (e.g., `htdocs` for XAMPP).
-   * Navigate to `http://localhost/your-repo-name` in your browser.
+   * Navigate to `http://localhost/WorkOutGo` in your browser.
