@@ -1,0 +1,886 @@
+/* Admin Shared Styles */
+body {
+    background: #1d1d1d;
+    color: #fff;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.admin-sidebar {
+    width: 260px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 20px 0;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.admin-brand {
+    text-align: center;
+    padding: 0 20px 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 20px;
+}
+
+.admin-brand h2 {
+    color: #32d14f;
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin: 10px 0 5px;
+}
+
+.admin-badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #32d14f, #019532);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.admin-nav {
+    padding: 0 15px;
+}
+
+.admin-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 15px;
+    color: #9fb0c9;
+    text-decoration: none;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    transition: all 0.3s;
+    font-weight: 500;
+}
+
+.admin-nav-link:hover {
+    background: rgba(50, 209, 79, 0.1);
+    color: #32d14f;
+    text-decoration: none;
+    transform: translateX(5px);
+}
+
+.admin-nav-link.active {
+    background: rgba(50, 209, 79, 0.15);
+    color: #32d14f;
+    border-left: 3px solid #32d14f;
+}
+
+.admin-nav-link i {
+    width: 20px;
+    text-align: center;
+}
+
+.logout-link {
+    color: #ff6b6b !important;
+    margin-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+}
+
+.logout-link:hover {
+    background: rgba(255, 107, 107, 0.1) !important;
+}
+
+/* Main Content */
+.admin-content {
+    margin-left: 260px;
+    flex: 1;
+    padding: 30px;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid rgba(50, 209, 79, 0.3);
+}
+
+.admin-header h1 {
+    color: #32d14f;
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+.admin-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.admin-user span {
+    color: #fff;
+    font-weight: 600;
+}
+
+.admin-user i {
+    color: #32d14f;
+    font-size: 1.5rem;
+}
+
+/* Admin Card */
+.admin-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-header h3 {
+    color: #fff;
+    font-size: 1.4rem;
+    margin: 0;
+    font-weight: 700;
+}
+
+.card-header h3 i {
+    color: #32d14f;
+    margin-right: 10px;
+}
+
+.card-body {
+    padding: 0;
+}
+
+/* Filter Tabs */
+.filter-tabs {
+    display: flex;
+    gap: 10px;
+}
+
+.filter-btn {
+    padding: 8px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: transparent;
+    color: #9fb0c9;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 600;
+}
+
+.filter-btn:hover {
+    background: rgba(50, 209, 79, 0.1);
+    border-color: #32d14f;
+    color: #32d14f;
+}
+
+.filter-btn.active {
+    background: linear-gradient(90deg, #32d14f, #019532);
+    border-color: #32d14f;
+    color: white;
+}
+
+/* Table */
+.table-responsive {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table thead {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.admin-table th {
+    padding: 18px 20px;
+    text-align: left;
+    color: #9fb0c9;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.admin-table td {
+    padding: 18px 20px;
+    color: #e0e0e0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.admin-table tbody tr:hover {
+    background: rgba(50, 209, 79, 0.05);
+}
+
+/* Badges */
+.status-badge, .payment-badge, .plan-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 15px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.status-active { background: rgba(50, 209, 79, 0.2); color: #32d14f; }
+.status-pending { background: rgba(251, 146, 60, 0.2); color: #fb923c; }
+.status-expired { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
+
+.payment-paid { background: rgba(50, 209, 79, 0.2); color: #32d14f; }
+.payment-unpaid { background: rgba(251, 146, 60, 0.2); color: #fb923c; }
+
+.plan-badge { background: rgba(168, 85, 247, 0.2); color: #a855f7; }
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-action {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-approve {
+    background: rgba(50, 209, 79, 0.2);
+    color: #32d14f;
+}
+
+.btn-approve:hover {
+    background: linear-gradient(90deg, #32d14f, #019532);
+    color: white;
+    transform: scale(1.1);
+}
+
+.btn-payment {
+    background: rgba(59, 130, 246, 0.2);
+    color: #3b82f6;
+}
+
+.btn-payment:hover {
+    background: #3b82f6;
+    color: white;
+    transform: scale(1.1);
+}
+
+.btn-delete {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+}
+
+.btn-delete:hover {
+    background: #ef4444;
+    color: white;
+    transform: scale(1.1);
+}
+
+/* Beautiful Confirmation Dialog */
+.confirm-dialog {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+}
+
+.confirm-dialog.active {
+    display: flex;
+}
+
+.confirm-content {
+    background: #1e1e1e;
+    border-radius: 15px;
+    padding: 30px;
+    max-width: 450px;
+    width: 90%;
+    border: 2px solid rgba(50, 209, 79, 0.3);
+    text-align: center;
+}
+
+.confirm-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.confirm-icon.warning {
+    color: #fb923c;
+}
+
+.confirm-icon.success {
+    color: #32d14f;
+}
+
+.confirm-title {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.confirm-message {
+    color: #9fb0c9;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.confirm-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.confirm-buttons button {
+    padding: 12px 30px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.confirm-yes {
+    background: linear-gradient(90deg, #32d14f, #019532);
+    color: white;
+}
+
+.confirm-yes:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(50, 209, 79, 0.4);
+}
+
+.confirm-no {
+    background: rgba(255, 255, 255, 0.1);
+    color: #9fb0c9;
+}
+
+.confirm-no:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+/* ==================== LOGOUT CONFIRMATION MODAL ==================== */
+.logout-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+}
+
+.logout-modal-overlay.active {
+    display: flex;
+}
+
+.logout-modal-content {
+    background: #1a1a1a;
+    border-radius: 15px;
+    padding: 40px;
+    max-width: 450px;
+    width: 90%;
+    border: 2px solid rgb(52, 200, 70);
+    text-align: center;
+    animation: logoutModalSlideIn 0.3s ease-out;
+}
+
+@keyframes logoutModalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.logout-modal-icon {
+    font-size: 4rem;
+    color: rgb(51, 217, 36);
+    margin-bottom: 20px;
+}
+
+.logout-modal-title {
+    color: #fff;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.logout-modal-message {
+    color: #9fb0c9;
+    font-size: 1rem;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.logout-modal-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.logout-modal-buttons button {
+    padding: 14px 35px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 1rem;
+}
+
+.logout-confirm-btn {
+    background: linear-gradient(90deg, #ff6b6b, #ef4444);
+    color: white;
+}
+
+.logout-confirm-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.5);
+}
+
+.logout-cancel-btn {
+    background: rgba(255, 255, 255, 0.05);
+    color: #9fb0c9;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logout-cancel-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+
+/* Tablet & Below (992px and below) */
+@media (max-width: 992px) {
+    .admin-wrapper {
+        flex-direction: column;
+    }
+
+    .admin-sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .admin-content {
+        margin-left: 0;
+        padding: 20px 15px;
+    }
+
+    .admin-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+
+    .admin-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .class-grid,
+    .trainer-grid,
+    .membership-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+    
+    .logout-modal-content {
+        padding: 30px;
+        max-width: 400px;
+    }
+}
+
+/* Mobile Landscape & Portrait (768px and below) */
+@media (max-width: 768px) {
+    .admin-brand h2 {
+        font-size: 1.5rem;
+    }
+
+    .admin-nav {
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: row;
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .admin-nav-link {
+        flex: 1 1 calc(50% - 10px);
+        padding: 12px;
+        font-size: 0.9rem;
+        text-align: center;
+    }
+
+    .admin-nav-link span {
+        display: none;
+    }
+
+    .admin-nav-link i {
+        font-size: 1.5rem;
+        margin: 0;
+    }
+
+    .admin-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .admin-header h1 i {
+        font-size: 1.3rem;
+    }
+
+    .btn-add-class,
+    .btn-add-trainer,
+    .btn-add-membership {
+        width: 100%;
+        justify-content: center;
+        padding: 14px 20px;
+        font-size: 1rem;
+    }
+
+    .class-grid,
+    .trainer-grid,
+    .membership-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .class-card,
+    .trainer-card,
+    .membership-card,
+    .stat-card {
+        margin: 0 auto;
+        max-width: 500px;
+    }
+
+    .modal-content {
+        max-width: 95%;
+        margin: 10px;
+    }
+
+    .modal-body {
+        padding: 20px 15px;
+        max-height: 65vh;
+    }
+
+    .modal-header h2 {
+        font-size: 1.3rem;
+    }
+
+    .modal-footer {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .btn-cancel,
+    .btn-submit {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .form-group label {
+        font-size: 0.85rem;
+    }
+
+    .class-name,
+    .trainer-name,
+    .membership-name {
+        font-size: 1.2rem;
+    }
+
+    .class-description,
+    .trainer-description {
+        font-size: 0.85rem;
+    }
+
+    .class-actions,
+    .trainer-actions,
+    .membership-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .class-actions button,
+    .trainer-actions button,
+    .membership-actions button {
+        width: 100%;
+    }
+    
+    .logout-modal-content {
+        padding: 25px;
+    }
+
+    .logout-modal-title {
+        font-size: 1.5rem;
+    }
+
+    .logout-modal-message {
+        font-size: 0.95rem;
+    }
+
+    .logout-modal-buttons {
+        flex-direction: column;
+    }
+
+    .logout-modal-buttons button {
+        width: 100%;
+        padding: 12px 25px;
+    }
+}
+
+/* Mobile Small (576px and below) */
+@media (max-width: 576px) {
+    .admin-brand {
+        padding: 15px;
+    }
+
+    .admin-brand i {
+        font-size: 2rem;
+    }
+
+    .admin-brand h2 {
+        font-size: 1.3rem;
+    }
+
+    .admin-badge {
+        font-size: 0.65rem;
+        padding: 4px 10px;
+    }
+
+    .admin-nav-link {
+        flex: 1 1 calc(33.333% - 10px);
+        padding: 10px 5px;
+        font-size: 0.8rem;
+    }
+
+    .admin-nav-link i {
+        font-size: 1.3rem;
+    }
+
+    .admin-header {
+        padding: 15px;
+    }
+
+    .admin-header h1 {
+        font-size: 1.3rem;
+    }
+
+    .admin-user {
+        font-size: 0.85rem;
+    }
+
+    .btn-add-class,
+    .btn-add-trainer,
+    .btn-add-membership {
+        padding: 12px 16px;
+        font-size: 0.95rem;
+        gap: 8px;
+    }
+
+    .class-image,
+    .trainer-image {
+        height: 180px;
+    }
+
+    .class-info,
+    .trainer-info,
+    .membership-info {
+        padding: 15px;
+    }
+
+    .class-category,
+    .class-level,
+    .trainer-specialty,
+    .membership-status {
+        font-size: 0.7rem;
+        padding: 4px 12px;
+    }
+
+    .class-name,
+    .trainer-name,
+    .membership-name {
+        font-size: 1.1rem;
+        margin: 8px 0;
+    }
+
+    .class-schedule,
+    .trainer-schedule {
+        font-size: 0.85rem;
+        gap: 6px;
+    }
+
+    .class-description,
+    .trainer-description {
+        font-size: 0.8rem;
+        margin: 12px 0;
+    }
+
+    .modal-header {
+        padding: 20px 15px;
+    }
+
+    .modal-header h2 {
+        font-size: 1.2rem;
+    }
+
+    .modal-close {
+        width: 30px;
+        height: 30px;
+        font-size: 18px;
+    }
+
+    .modal-body {
+        padding: 15px;
+    }
+
+    .form-control,
+    select.form-control,
+    textarea.form-control {
+        font-size: 13px;
+        padding: 9px 14px;
+    }
+
+    input[type="file"].form-control::-webkit-file-upload-button,
+    input[type="file"].form-control::file-selector-button {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+
+    .btn-cancel,
+    .btn-submit {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+    }
+
+    .stat-label {
+        font-size: 0.9rem;
+    }
+    
+    .logout-modal-content {
+        padding: 20px;
+        max-width: 95%;
+    }
+
+    .logout-modal-icon {
+        font-size: 3rem;
+    }
+
+    .logout-modal-title {
+        font-size: 1.3rem;
+    }
+
+    .logout-modal-message {
+        font-size: 0.9rem;
+    }
+
+    .logout-modal-buttons button {
+        padding: 11px 20px;
+        font-size: 0.95rem;
+    }
+}
+
+/* Mobile Extra Small (400px and below) */
+@media (max-width: 400px) {
+    .admin-brand h2 {
+        font-size: 1.1rem;
+    }
+
+    .admin-header h1 {
+        font-size: 1.1rem;
+    }
+
+    .btn-add-class,
+    .btn-add-trainer,
+    .btn-add-membership {
+        padding: 10px 14px;
+        font-size: 0.9rem;
+    }
+
+    .class-name,
+    .trainer-name,
+    .membership-name {
+        font-size: 1rem;
+    }
+
+    .modal-header h2 {
+        font-size: 1.1rem;
+    }
+
+    .stat-number {
+        font-size: 1.8rem;
+    }
+}
+
+/* Landscape Mode for Mobile Devices */
+@media (max-height: 600px) and (orientation: landscape) {
+    .modal-body {
+        max-height: 55vh;
+    }
+
+    .admin-nav {
+        padding: 5px;
+        gap: 5px;
+    }
+
+    .admin-nav-link {
+        padding: 8px;
+    }
+}

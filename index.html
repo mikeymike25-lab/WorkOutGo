@@ -1,0 +1,643 @@
+<?php
+session_start();
+?>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WorkOutGo | Home Page</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@4.2.1/dist/css/bootstrap.min.css"
+      integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="Style/Style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-md">
+      <a class="navbar-brand" href="#">WorkOutGo</a>
+
+      <button
+        class="navbar-toggler navbar-dark"
+        type="button"
+        data-toggle="collapse"
+        data-target="#main-navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="main-navigation">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="#carouselExampleIndicators">Home</a>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#About">About</a></li>
+          <li class="nav-item">
+            <a class="nav-link" href="#Contact">Contact</a>
+          </li>
+          <li class="nav-item">
+            <?php if(isset($_SESSION['user_id'])): ?>
+              <a class="nav-link" href="dashboard.php">Dashboard</a>
+            <?php else: ?>
+              <a class="nav-link" href="LoginPage.php">Dashboard</a>
+            <?php endif; ?>
+          </li>
+          <li class="nav-item">
+            <?php if(isset($_SESSION['user_id'])): ?>
+              <a class="nav-link" href="BookTrainer.php">Book Trainer</a>
+            <?php else: ?>
+              <a class="nav-link" href="LoginPage.php">Book Trainer</a>
+            <?php endif; ?>
+          </li>
+          <li class="nav-item">
+            <?php if(isset($_SESSION['user_id'])): ?>
+              <a class="nav-link" href="classes.php">Classes</a>
+            <?php else: ?>
+              <a class="nav-link" href="LoginPage.php">Classes</a>
+            <?php endif; ?>
+          </li>
+          <?php if(isset($_SESSION['user_id'])): ?>
+            <li class="nav-item"><a class="nav-link" href="Account.php">Account</a></li>
+          <?php endif; ?>
+        </ul>
+        <?php if(isset($_SESSION['user_id'])): ?>
+          <a href="logout.php" class="Membership">Logout</a>
+        <?php else: ?>
+          <a href="Membership.php" class="Membership">Membership</a>
+        <?php endif; ?>
+      </div>
+    </nav>
+
+    <div class="overlay"></div>
+
+    <!-- Hero Carousel -->
+    <div
+      id="carouselExampleIndicators"
+      class="carousel slide"
+      data-ride="carousel"
+    >
+      <ol class="carousel-indicators">
+        <li
+          data-target="#carouselExampleIndicators"
+          data-slide-to="0"
+          class="active"
+        ></li>
+        <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+        <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+        <li data-target="#carouselExampleIndicators" data-slide-to="3"></li>
+      </ol>
+
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="img-wrapper">
+            <img src="Assets/Images/gym1.jpg" alt="Unleash Your Strength" />
+            <div class="carousel-caption d-md-block">
+              <h1 class="animate-title">
+                Unleash Your Strength<br />Unlock Your Potential
+              </h1>
+              <p class="animate-subtitle">
+                Train smarter, push harder, and achieve more with WorkOutGo.
+              </p>
+              <a href="Membership.php" class="JoinNow pulse-btn">Join Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="img-wrapper">
+            <img src="Assets/Images/gym2.jpg" alt="Together We Rise" />
+            <div class="carousel-caption d-md-block">
+              <h1 class="animate-title">Together We Rise</h1>
+              <p class="animate-subtitle">
+                Teamwork makes the dream work—inside and outside the gym
+              </p>
+              <a href="Membership.php" class="JoinNow pulse-btn">Join Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="img-wrapper">
+            <img src="Assets/Images/gym3.jpg" alt="Move with Purpose" />
+            <div class="carousel-caption d-md-block">
+              <h1 class="animate-title">Move with Purpose, Dance with Power</h1>
+              <p class="animate-subtitle">
+                Let the music drive you, let the sweat define you
+              </p>
+              <a href="Membership.php" class="JoinNow pulse-btn">Join Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="img-wrapper">
+            <img src="Assets/Images/gym4.jpg" alt="Be Bold Be Strong" />
+            <div class="carousel-caption d-md-block">
+              <h1 class="animate-title">Be Bold. Be Strong. Be You</h1>
+              <p class="animate-subtitle">
+                Fitness is more than lifting weights—it's about building
+                confidence and owning your journey.
+              </p>
+              <a href="Membership.php" class="JoinNow pulse-btn">Join Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a
+        class="carousel-control-prev"
+        href="#carouselExampleIndicators"
+        role="button"
+        data-slide="prev"
+      >
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="sr-only">Previous</span>
+      </a>
+      <a
+        class="carousel-control-next"
+        href="#carouselExampleIndicators"
+        role="button"
+        data-slide="next"
+      >
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="sr-only">Next</span>
+      </a>
+    </div>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+      <div class="container">
+        <div class="row text-center">
+          <div class="col-lg-3 col-md-6 col-sm-6 mb-4">
+            <div class="stat-card reveal-on-scroll">
+              <div class="stat-icon"><i class="fas fa-users"></i></div>
+              <h3 class="stat-number" data-target="500">0</h3>
+              <p class="stat-label">Active Members</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 col-sm-6 mb-4">
+            <div class="stat-card reveal-on-scroll">
+              <div class="stat-icon"><i class="fas fa-dumbbell"></i></div>
+              <h3 class="stat-number" data-target="100">0</h3>
+              <p class="stat-label">Equipment Items</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 col-sm-6 mb-4">
+            <div class="stat-card reveal-on-scroll">
+              <div class="stat-icon"><i class="fas fa-award"></i></div>
+              <h3 class="stat-number" data-target="5">0</h3>
+              <p class="stat-label">Years Experience</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 col-sm-6 mb-4">
+            <div class="stat-card reveal-on-scroll">
+              <div class="stat-icon"><i class="fas fa-star"></i></div>
+              <h3 class="stat-number" data-target="96">0</h3>
+              <p class="stat-label">Success Rate %</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <div class="About" id="About">
+      <div class="container">
+        <h2 class="section-main-title">Why Choose Us?</h2>
+        <div class="title-underline"></div>
+
+        <div class="row">
+          <div class="col-lg-6 col-md-6 col-sm-12 mb-4">
+            <div class="feature-card glass-card reveal-on-scroll">
+              <div class="feature-icon-top">
+                <i class="fas fa-heartbeat"></i>
+              </div>
+              <h3 class="feature-title">Stronger Every Step</h3>
+              <p>
+                WorkOutGo is more than just a fitness platform — we're your
+                partner in building strength, discipline, and a healthier
+                lifestyle.
+              </p>
+              <div class="feature-progress-bar">
+                <div class="progress-fill" data-progress="95"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 col-md-6 col-sm-12 mb-4">
+            <div class="feature-card glass-card reveal-on-scroll">
+              <div class="feature-icon-top"><i class="fas fa-bolt"></i></div>
+              <h3 class="feature-title">Unlock Your Potential</h3>
+              <p>
+                We believe fitness is about unlocking your full potential. Every
+                workout brings you closer to becoming the best version of
+                yourself.
+              </p>
+              <div class="feature-progress-bar">
+                <div class="progress-fill" data-progress="90"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="section-main-title mt-5">Our Facilities</h2>
+        <div class="title-underline"></div>
+
+        <div class="row mt-4">
+          <div class="col-lg-6 col-md-6 col-sm-12 mb-4">
+            <div class="facility-card reveal-on-scroll">
+              <div class="facility-image-wrapper">
+                <img
+                  src="Assets/Images/facility-space.jpg"
+                  class="img-fluid"
+                  alt="Huge Space"
+                />
+                <div class="facility-overlay">
+                  <i class="fas fa-expand-arrows-alt"></i>
+                </div>
+              </div>
+              <div class="facility-content">
+                <h3 class="feature-title">HUGE SPACE</h3>
+                <p>
+                  Over 10,000 sq ft of premium training space with dedicated
+                  zones for cardio, strength, and functional fitness.
+                </p>
+                <ul class="facility-features">
+                  <li>
+                    <i class="fas fa-check-circle"></i> Spacious workout areas
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Professional equipment
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Climate controlled
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 col-md-6 col-sm-12 mb-4">
+            <div class="facility-card reveal-on-scroll">
+              <div class="facility-image-wrapper">
+                <img
+                  src="Assets/Images/facility-lockers.jpg"
+                  class="img-fluid"
+                  alt="Locker Facilities"
+                />
+                <div class="facility-overlay"><i class="fas fa-lock"></i></div>
+              </div>
+              <div class="facility-content">
+                <h3 class="feature-title">PREMIUM LOCKERS</h3>
+                <p>
+                  Secure, spacious locker rooms with modern amenities including
+                  showers, changing areas, and personal storage.
+                </p>
+                <ul class="facility-features">
+                  <li>
+                    <i class="fas fa-check-circle"></i> Secure digital locks
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Clean shower facilities
+                  </li>
+                  <li>
+                    <i class="fas fa-check-circle"></i> Complimentary toiletries
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Additional Features -->
+        <div class="row mt-4">
+          <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+            <div class="mini-feature-card reveal-on-scroll">
+              <i class="fas fa-clock feature-mini-icon"></i>
+              <h4>24/7 Access</h4>
+              <p>Train anytime that fits your schedule</p>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+            <div class="mini-feature-card reveal-on-scroll">
+              <i class="fas fa-wifi feature-mini-icon"></i>
+              <h4>Free WiFi</h4>
+              <p>Stay connected while you work out</p>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+            <div class="mini-feature-card reveal-on-scroll">
+              <i class="fas fa-parking feature-mini-icon"></i>
+              <h4>Free Parking</h4>
+              <p>Ample parking space available</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<!-- Contact Section -->
+<div class="Contacts" id="Contact">
+  <div class="container">
+    <h2 class="section-main-title">Get In Touch</h2>
+    <div class="title-underline"></div>
+
+    <div class="row mt-5">
+      <!-- Contact Form (Inquiry) -->
+      <div class="col-lg-7 col-md-12 col-sm-12 mb-4">
+        <div class="contact-box glass-card reveal-on-scroll">
+          <h3 class="contact-form-title">
+            <i class="fas fa-envelope"></i> Send Us a Message
+          </h3>
+          <p class="contact-description">
+            Have questions? We'd love to hear from you. Send us a message and
+            we'll respond as soon as possible.
+          </p>
+
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="contactName"
+                ><i class="fas fa-user"></i> Your Name *</label
+              >
+              <input
+                type="text"
+                class="form-control contact-input"
+                id="contactName"
+                name="name"
+                placeholder="Enter your full name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="contactEmail"
+                ><i class="fas fa-envelope"></i> Your Email *</label
+              >
+              <input
+                type="email"
+                class="form-control contact-input"
+                id="contactEmail"
+                name="email"
+                placeholder="Enter your email address"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="contactSubject"
+                ><i class="fas fa-tag"></i> Subject</label
+              >
+              <input
+                type="text"
+                class="form-control contact-input"
+                id="contactSubject"
+                name="subject"
+                placeholder="What is this about?"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="contactMessage"
+                ><i class="fas fa-comment-dots"></i> Message *</label
+              >
+              <textarea
+                class="form-control contact-input"
+                id="contactMessage"
+                name="message"
+                rows="5"
+                placeholder="Write your message here..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="submit-inquiry-btn">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Location -->
+      <div class="col-lg-5 col-md-12 col-sm-12 mb-4">
+        <div class="location-box glass-card reveal-on-scroll">
+          <h3 class="Location">
+            <i class="fas fa-map-marker-alt"></i> OUR LOCATION
+          </h3>
+          <div class="location-image-wrapper">
+            <img
+              src="Assets/Images/Location.png"
+              class="img-fluid"
+              alt="Location Map"
+            />
+          </div>
+          <div class="location-details">
+            <p>
+              <i class="fas fa-building"></i> 2nd floor, Fitness Zone, Brgy 008
+            </p>
+            <p>
+              <i class="fas fa-city"></i> L. Sumulong Memorial Circle, Antipolo
+              City
+            </p>
+            <p>
+              <i class="fas fa-phone"></i>
+              <a href="tel:+639457336588">09457336588</a>
+            </p>
+            <p>
+              <i class="fas fa-envelope"></i>
+              <a href="mailto:WorkOutGo@gmail.com">WorkOutGo@gmail.com</a>
+            </p>
+            <a
+              href="https://www.google.com/maps/place/Fitness+Zone/@14.580962,121.1802983,17z"
+              class="directions-btn"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><i class="fas fa-directions"></i> Get Directions</a
+            >
+          </div>
+
+          <!-- Contact Hours -->
+          <div class="contact-hours">
+            <h4><i class="fas fa-clock"></i> Operating Hours</h4>
+            <p><strong>Monday - Friday:</strong> 5:00 AM - 11:00 PM</p>
+            <p><strong>Saturday - Sunday:</strong> 6:00 AM - 10:00 PM</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    <!-- Footer -->
+    <footer class="site-footer" aria-label="Site footer">
+      <div class="footer-inner">
+        <div class="footer-col">
+          <div class="Brand">
+            <img
+              src="Assets/Images/Compony Logo.png"
+              alt="Company Logo"
+              height="80"
+            />
+            <p>WorkOutGo</p>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#About">About</a></li>
+            <li><a href="index.html#Contact">Contact</a></li>
+            <li><a href="Membership.php">Membership</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Services</h3>
+          <ul>
+            <li><a href="BookTrainer.php">Personal Training</a></li>
+            <li><a href="classes.php">Group Classes</a></li>
+            <li><a href="classes.php">Nutrition Plans</a></li>
+            <li><a href="BookTrainer.php">Fitness Assessment</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <address>
+            2nd floor, Fitness Zone, Brgy 008, L. Sumulong Memorial Circle,
+            Antipolo City <br />
+            <a href="tel:+639457336588">09457336588</a><br />
+            <a href="mailto:WorkOutGo@gmail.com">WorkOutGo@gmail.com</a><br />
+            <a aria-label="Facebook" href="#" class="social-link"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+            <a aria-label="Twitter/X" href="#" class="social-link"
+              ><i class="fab fa-x-twitter"></i
+            ></a>
+            <a aria-label="Instagram" href="#" class="social-link"
+              ><i class="fab fa-instagram"></i
+            ></a>
+          </address>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          &copy; <span id="currentYear"></span> WorkOutGo — All rights
+          reserved.
+        </p>
+      </div>
+    </footer>
+
+
+<!-- 1. jQuery FIRST (Full version, NOT slim) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- 2. Popper.js -->
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.14.6/dist/umd/popper.min.js"></script>
+
+<!-- 3. Bootstrap -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.2.1/dist/js/bootstrap.min.js"></script>
+
+<!-- 4. Your custom scripts -->
+<script src="JavaScript/Scripts.js"></script>
+
+<!-- 5. Contact Form Handler (ADD THIS) -->
+<script>
+$(document).ready(function () {
+  console.log('✅ jQuery loaded:', typeof jQuery !== 'undefined');
+  console.log('✅ Contact form found:', $('#contactForm').length);
+
+  // Contact Form Submission
+  $('#contactForm').on('submit', function (e) {
+    e.preventDefault();
+    console.log('🔥 Form submitted!');
+
+    const formData = {
+      name: $('#contactName').val().trim(),
+      email: $('#contactEmail').val().trim(),
+      subject: $('#contactSubject').val().trim(),
+      message: $('#contactMessage').val().trim()
+    };
+
+    console.log('📤 Sending data:', formData);
+
+    // Validation
+    if (!formData.name || !formData.email || !formData.message) {
+      alert('❌ Please fill in all required fields');
+      return;
+    }
+
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email)) {
+      alert('❌ Please enter a valid email address');
+      return;
+    }
+
+    // Message length validation
+    if (formData.message.length < 10) {
+      alert('❌ Message must be at least 10 characters long');
+      return;
+    }
+
+    // Get button and save original text
+    const $btn = $('.submit-inquiry-btn');
+    const originalText = $btn.html();
+    
+    // Disable button and show loading
+    $btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Sending...');
+
+    $.ajax({
+      url: 'submit_inquiry.php',
+      method: 'POST',
+      data: formData,
+      dataType: 'json',
+      timeout: 10000,
+      success: function (response) {
+        console.log('✅ Success response:', response);
+        if (response.success) {
+          alert('✅ ' + response.message);
+          $('#contactForm')[0].reset();
+        } else {
+          alert('❌ ' + response.message);
+        }
+      },
+      error: function (xhr, status, error) {
+        console.error('❌ AJAX Error:', error);
+        console.error('Status:', status);
+        console.error('Response:', xhr.responseText);
+        
+        if (status === 'timeout') {
+          alert('❌ Request timed out. Please try again.');
+        } else if (xhr.status === 404) {
+          alert('❌ File not found. Check submit_inquiry.php location.');
+        } else if (xhr.status === 500) {
+          alert('❌ Server error. Check PHP error log.');
+        } else {
+          alert('❌ Error: ' + (xhr.responseText || error));
+        }
+      },
+      complete: function() {
+        // Always re-enable button
+        $btn.prop('disabled', false).html(originalText);
+        console.log('✅ Request completed');
+      }
+    });
+  });
+});
+</script>
+  </body>
+</html>

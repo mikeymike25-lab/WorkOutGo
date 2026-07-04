@@ -1,0 +1,730 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body Layout - Updated for Navbar/Footer */
+body {
+  font-family: "Arial", "Helvetica", sans-serif;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><rect fill="%23333" width="1920" height="1080"/></svg>')
+    no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+  padding-top: 80px;
+  padding-bottom: 0;
+}
+
+.background-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(40, 40, 40, 0.95) 0%,
+    rgba(30, 30, 30, 0.98) 100%
+  );
+  z-index: -1;
+}
+
+/* Container - Updated for proper centering with navbar/footer */
+.container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 450px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Logo Section */
+.logo-section {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.logo-badge {
+  width: 80px;
+  height: 80px;
+  animation: scaleIn 0.5s ease-in-out;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.logo-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 15px rgba(107, 207, 126, 0.5));
+}
+
+/* Sign Up Card */
+.signup-card {
+  background: rgba(60, 60, 60, 0.85);
+  border-radius: 15px;
+  padding: 40px 35px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  position: relative;
+  animation: slideUp 0.6s ease-in-out;
+  width: 100%;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.user-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.user-icon svg {
+  filter: drop-shadow(0 2px 8px rgba(255, 255, 255, 0.3));
+}
+
+h1 {
+  text-align: center;
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  margin-bottom: 30px;
+}
+
+/* Form Styles */
+.input-group {
+  position: relative;
+  margin-bottom: 8px;
+  transition: transform 0.3s ease;
+}
+
+.input-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Updated Input Styles - Including Date Input */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"] {
+  width: 100%;
+  padding: 14px 45px 14px 45px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 2px solid transparent;
+  border-radius: 25px;
+  font-size: 15px;
+  color: #333;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+input[type="text"]::placeholder,
+input[type="email"]::placeholder,
+input[type="password"]::placeholder,
+input[type="date"]::placeholder {
+  color: #999;
+}
+
+/* Date Input Specific Styles */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  filter: invert(0.5);
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+  margin-right: 5px;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+  filter: invert(0.3);
+}
+
+input[type="date"]::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+}
+
+input[type="date"]::-webkit-datetime-edit {
+  padding: 0;
+}
+
+input[type="date"]::-webkit-datetime-edit-text {
+  color: #999;
+  padding: 0 2px;
+}
+
+input[type="date"]::-webkit-datetime-edit-month-field,
+input[type="date"]::-webkit-datetime-edit-day-field,
+input[type="date"]::-webkit-datetime-edit-year-field {
+  color: #333;
+  padding: 0 2px;
+}
+
+/* When date is not selected, show placeholder-like appearance */
+input[type="date"]:not(:focus):invalid {
+  color: #999;
+}
+
+/* Focus States */
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="date"]:focus {
+  border-color: #6bcf7e;
+  box-shadow: 0 0 15px rgba(107, 207, 126, 0.3);
+  background: #ffffff;
+}
+
+/* Error and Success States */
+input[type="text"].error,
+input[type="email"].error,
+input[type="password"].error,
+input[type="date"].error {
+  border-color: #ff4444;
+}
+
+input[type="text"].success,
+input[type="email"].success,
+input[type="password"].success,
+input[type="date"].success {
+  border-color: #6bcf7e;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.toggle-password:hover {
+  opacity: 0.7;
+}
+
+.error-message {
+  display: block;
+  color: #ff6b6b;
+  font-size: 12px;
+  margin: 5px 0 15px 20px;
+  min-height: 18px;
+}
+
+.error-message:not(:empty) {
+  animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+/* Sign Up Button */
+.signup-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(90deg, #32d14f, #019532);
+  color: #ffffff;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(107, 207, 126, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.signup-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(107, 207, 126, 0.6);
+  background: linear-gradient(135deg, #67cb79 0%, #73cb85 100%);
+}
+
+.signup-btn:active {
+  transform: translateY(0);
+}
+
+.signup-btn:disabled {
+  background: #888;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: translateY(0);
+}
+
+/* Message Box */
+.message-box {
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 14px;
+  display: none;
+  animation: fadeIn 0.4s ease;
+}
+
+.message-box.success {
+  background: rgba(107, 207, 126, 0.2);
+  color: #6bcf7e;
+  border: 1px solid #6bcf7e;
+  display: block;
+}
+
+.message-box.error {
+  background: rgba(255, 68, 68, 0.2);
+  color: #ff6b6b;
+  border: 1px solid #ff6b6b;
+  display: block;
+}
+
+/* Login Section */
+.login-section {
+  text-align: center;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.login-section p {
+  color: #cccccc;
+  font-size: 14px;
+}
+
+.login-section a {
+  color: #6bcf7e;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.login-section a:hover {
+  color: #5ab86c;
+  text-decoration: underline;
+}
+
+.login-section a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background-color: #6bcf7e;
+  transition: width 0.3s ease;
+}
+
+.login-section a:hover::after {
+  width: 100%;
+}
+
+/* Brand Logo */
+.brand-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 40px;
+  gap: 20px;
+  opacity: 0.7;
+}
+
+.brand-svg {
+  width: 80px;
+  height: 80px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brand-name {
+  color: #4a9b5a;
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  line-height: 1.2;
+}
+
+.brand-ph {
+  font-size: 18px;
+  color: #5ab86c;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  body {
+    padding-top: 70px;
+  }
+
+  .container {
+    max-width: 95%;
+    padding: 30px 15px;
+  }
+
+  .signup-card {
+    padding: 30px 25px;
+  }
+
+  h1 {
+    font-size: 24px;
+    letter-spacing: 3px;
+  }
+
+  .logo-badge {
+    width: 60px;
+    height: 60px;
+  }
+
+  .brand-logo {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 30px;
+  }
+
+  .brand-svg {
+    width: 60px;
+    height: 60px;
+  }
+
+  .brand-name {
+    font-size: 20px;
+    text-align: center;
+  }
+
+  .login-section p {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding-top: 60px;
+  }
+
+  .container {
+    padding: 20px 15px;
+  }
+
+  .signup-card {
+    padding: 25px 20px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="date"] {
+    padding: 12px 40px 12px 40px;
+    font-size: 14px;
+  }
+
+  .signup-btn {
+    padding: 12px;
+    font-size: 15px;
+  }
+
+  .brand-name {
+    font-size: 18px;
+  }
+
+  .login-section p {
+    font-size: 12px;
+  }
+
+  .brand-logo {
+    margin-top: 20px;
+  }
+}
+
+/* Loading Animation */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.signup-btn.loading::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  top: 50%;
+  left: 50%;
+  margin-left: -8px;
+  margin-top: -8px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  border-top-color: transparent;
+  animation: spin 0.6s linear infinite;
+}
+
+.signup-btn.loading {
+  position: relative;
+  color: transparent;
+  pointer-events: none;
+}
+
+/* Password Strength Indicator */
+.password-strength {
+  height: 4px;
+  border-radius: 2px;
+  margin: 5px 20px 10px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+  display: none;
+}
+
+.password-strength-bar {
+  height: 100%;
+  width: 0;
+  transition: all 0.3s ease;
+}
+
+.password-strength-bar.weak {
+  width: 33%;
+  background: #ff4444;
+}
+
+.password-strength-bar.medium {
+  width: 66%;
+  background: #ffaa00;
+}
+
+.password-strength-bar.strong {
+  width: 100%;
+  background: #6bcf7e;
+}
+
+/* Input validation states */
+.input-group input.error,
+.input-group textarea.error {
+    border-color: #dc3545;
+}
+
+.input-group input.valid,
+.input-group textarea.valid {
+    border-color: #28a745;
+}
+
+.error-message {
+    color: #dc3545;
+    font-size: 12px;
+    display: block;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    min-height: 18px;
+}
+
+/* Success message box */
+.message-box {
+    display: none;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.message-box.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.message-box.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+/* Input Group Styles */
+.input-group {
+  position: relative;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.input-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.input-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.input-group input,
+.input-group textarea {
+  width: 100%;
+  padding: 14px 20px 14px 50px; /* Extra left padding for icon */
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  font-size: 15px;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  background-color: #fff;
+  box-sizing: border-box;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+  outline: none;
+  border-color: #32d14f;
+  box-shadow: 0 0 0 3px rgba(50, 209, 79, 0.1);
+}
+
+.input-group input::placeholder,
+.input-group textarea::placeholder {
+  color: #999;
+  font-size: 14px;
+}
+
+/* Specific input types */
+.input-group input[type="date"] {
+  color: #333;
+}
+
+.input-group input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.input-group input[type="tel"] {
+  letter-spacing: 0.5px;
+}
+
+/* Error message styling */
+.error-message {
+  display: block;
+  color: #dc3545;
+  font-size: 12px;
+  margin-top: 5px;
+  margin-bottom: 12px;
+  margin-left: 5px;
+  min-height: 18px;
+}
+
+/* Validation states */
+.input-group input.error {
+  border-color: #dc3545;
+  background-color: #fff5f5;
+}
+
+.input-group input.valid {
+  border-color: #28a745;
+  background-color: #f0fdf4;
+}
+
+/* Password toggle button */
+.toggle-password {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toggle-password svg {
+  width: 20px;
+  height: 20px;
+  stroke: #888;
+}
+
+.toggle-password:hover svg {
+  stroke: #555;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 480px) {
+  .input-group input,
+  .input-group textarea {
+    padding: 12px 15px 12px 45px;
+    font-size: 14px;
+  }
+  
+  .input-icon {
+    left: 12px;
+  }
+  
+  .input-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+}
